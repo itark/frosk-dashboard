@@ -4,6 +4,7 @@ import { gridSpacing } from 'store/constant';
 import PortfolioDashboard from 'views/index-page/PortfolioDashboard';
 import PortfolioSummary from 'views/index-page/PortfolioSummary';
 import CryptoPortfolioCard from 'views/index-page/CryptoPortfolioCard';
+import RegimeOverviewCard from './RegimeOverviewCard';
 import { useDataSource } from 'store/DataSourceContext';
 
 // Crypto has no daily portfolio (frosk.buildportfolio=false) — its positions
@@ -39,6 +40,9 @@ const PortfolioPage = () => {
                 </Grid>
             ) : (
                 <>
+                    <Grid item xs={12}>
+                        <RegimeOverviewCard />
+                    </Grid>
                     <Grid item xs={12}>
                         <PortfolioDashboard key={source} history={history} />
                     </Grid>
