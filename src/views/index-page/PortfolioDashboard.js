@@ -145,7 +145,7 @@ const PortfolioDashboard = ({ history, basePath = '/portfolio', initialPortfolio
                                 secondary={
                                     <Typography variant="subtitle2" sx={{ color: 'primary.light', mt: 0.25 }}>
                                         {currentPortfolio
-                                            ? `${currentPortfolio.openPositionCount} positions`
+                                            ? `${currentPortfolio.openPositionCount} positions · snapshot ${currentPortfolio.snapshotDate}`
                                             : Array.isArray(history) && history.length === 0
                                                 ? 'No portfolio data'
                                                 : 'Loading...'}
@@ -235,6 +235,29 @@ const PortfolioDashboard = ({ history, basePath = '/portfolio', initialPortfolio
                                 }}
                             />
                         )}
+                    </Box>
+                )}
+
+                {currentPortfolio && currentPortfolio.openPositionCount === 0 && (
+                    <Box
+                        sx={{
+                            mx: 2,
+                            mb: 2,
+                            p: 2,
+                            borderRadius: 1,
+                            border: `1px solid ${theme.palette.primary[200]}`,
+                            position: 'relative',
+                            zIndex: 1
+                        }}
+                    >
+                        <Typography variant="h5" sx={{ color: '#fff' }}>
+                            {currentPortfolio.hedgeIndexRegime
+                                ? `Inga öppna positioner — HedgeIndex ${currentPortfolio.hedgeIndexRegime} (score: ${currentPortfolio.hedgeIndexScore})`
+                                : 'Inga öppna positioner'}
+                        </Typography>
+                        <Typography variant="caption" sx={{ color: 'primary.light' }}>
+                            Snapshot {currentPortfolio.snapshotDate}
+                        </Typography>
                     </Box>
                 )}
 

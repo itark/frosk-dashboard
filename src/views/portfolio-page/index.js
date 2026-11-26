@@ -26,8 +26,10 @@ const PortfolioPage = () => {
         fetch(apiUrl('/portfolio/history'))
             .then((res) => (res.ok ? res.json() : []))
             .then((items) => {
-                const list = Array.isArray(items) ? items : [];
-                setHistory(list.filter((h) => h.openPositionCount > 0));
+                // Keep empty snapshots: an empty daily book is a real state (e.g. HedgeIndex
+                // regime sizing set topN to 0), not missing data. Filtering them out made the
+                // page silently fall back to the last non-empty snapshot as if it were current.
+                setHistory(Array.isArray(items) ? items : []);
             })
             .catch(() => setHistory([]));
     }, [source, isCrypto, apiUrl]);
