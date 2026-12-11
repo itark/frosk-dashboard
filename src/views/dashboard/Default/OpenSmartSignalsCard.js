@@ -1,11 +1,10 @@
-import { useState, useEffect } from 'react';
 import { styled, useTheme } from '@mui/material/styles';
 import { Grid, Avatar, Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@mui/material';
 
 import MainCard from 'ui-component/cards/MainCard';
-import { gridSpacing } from 'store/constant';
-import { useDataSource } from 'store/DataSourceContext';
+import useSignalFetch from 'hooks/useSignalFetch';
 import OpenSmartSignalsTable from 'ui-component/frosk/cards/OpenSmartSignalsTable';
+import SignalPlaceholder from 'ui-component/frosk/SignalPlaceholder';
 
 // assets
 import TableChartOutlinedIcon from '@mui/icons-material/TableChartOutlined';
@@ -40,17 +39,7 @@ const CardWrapper = styled(MainCard)(({ theme }) => ({
 
 const OpenSmartSignalsCard = ({ isLoading }) => {
     const theme = useTheme();
-    const [smartSignals, setSmartSignals] = useState([]);
-    const { source, apiUrl } = useDataSource();
-
-    useEffect(() => {
-        fetch(apiUrl("/smartSignals?open=true"))
-        .then(response => response.json())
-        .then((result) => {
-            //console.log('smartSignals?open=true',result);
-            setSmartSignals(result);
-        })
-    }, [source, apiUrl]);
+    const { data: smartSignals, status } = useSignalFetch('/smartSignals?open=true');
 
     return (
         <>
@@ -94,7 +83,9 @@ const OpenSmartSignalsCard = ({ isLoading }) => {
                                 </List>
                             </Box>
                                 <Grid item>
-                                    {smartSignals.length > 0 ?  <OpenSmartSignalsTable smartSignals={smartSignals}/> :null}
+                                    {smartSignals.length > 0
+                                        ? <OpenSmartSignalsTable smartSignals={smartSignals}/>
+                                        : <SignalPlaceholder status={status} emptyText="No smart signals right now." />}
                                 </Grid>
                          </CardWrapper>
 

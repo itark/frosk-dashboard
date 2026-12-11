@@ -35,12 +35,29 @@ const other = {
             breadcrumbs: false
         },
         {
-            id: 'portfolio-page',
-            title: 'Portfolio',
-            type: 'item',
-            url: '/portfolio-page',
+            // Menu group holding every portfolio view. Frosk (first) is the original daily-book
+            // page, kept at /portfolio-page so existing links keep working; Portfolio
+            // (second) is a source-aware placeholder page for now.
+            id: 'portfolios',
+            title: 'Portfolios',
+            type: 'collapse',
             icon: icons.IconWallet,
-            breadcrumbs: false
+            children: [
+                {
+                    id: 'portfolio-page',
+                    title: 'Frosk',
+                    type: 'item',
+                    url: '/portfolio-page',
+                    breadcrumbs: false
+                },
+                {
+                    id: 'portfolio-new-page',
+                    title: 'Portfolio',
+                    type: 'item',
+                    url: '/portfolio-new-page',
+                    breadcrumbs: false
+                }
+            ]
         },
         {
             id: 'intraday-strategies-page',

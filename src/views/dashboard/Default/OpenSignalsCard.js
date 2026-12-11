@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
 import { styled, useTheme } from '@mui/material/styles';
 import { Grid, Avatar, Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@mui/material';
 
 import MainCard from 'ui-component/cards/MainCard';
-import { useDataSource } from 'store/DataSourceContext';
+import useSignalFetch from 'hooks/useSignalFetch';
 import OpenSignalsTable from 'ui-component/frosk/cards/OpenSignalsTable';
+import SignalPlaceholder from 'ui-component/frosk/SignalPlaceholder';
 
 // assets
 import TableChartOutlinedIcon from '@mui/icons-material/TableChartOutlined';
@@ -39,17 +39,7 @@ const CardWrapper = styled(MainCard)(({ theme }) => ({
 
 const OpenSignalsCard = ({ isLoading }) => {
     const theme = useTheme();
-    const [openSignals, setOpenSignals] = useState([]);
-    const { source, apiUrl } = useDataSource();
-
-    useEffect(() => {
-        fetch(apiUrl("/openSignals"))
-        .then(response => response.json())
-        .then((result) => {
-            console.log('openSignals',result);
-            setOpenSignals(result);
-        })
-    }, [source, apiUrl]);
+    const { data: openSignals, status } = useSignalFetch('/openSignals');
 
     return (
         <>
@@ -92,7 +82,9 @@ const OpenSignalsCard = ({ isLoading }) => {
                                 </List>
                             </Box>
                                 <Grid item>
-                                    {openSignals.length > 0 ?  <OpenSignalsTable openSignals={openSignals}/> :null}
+                                    {openSignals.length > 0
+                                        ? <OpenSignalsTable openSignals={openSignals}/>
+                                        : <SignalPlaceholder status={status} emptyText="No open signals right now." />}
                                 </Grid>
                          </CardWrapper>
             </MainCard>
